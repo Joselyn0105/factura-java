@@ -7,8 +7,12 @@ public class ValidadorClave {
     public boolean esValida(String clave, String cedula) {
         return clave != null
                 && clave.length() >= LONGITUD_MINIMA
-                && clave.matches(".*[A-Z].*")
+                && tieneMayuscula(clave)
                 && clave.matches(".*[0-9].*")
                 && (cedula == null || !clave.contains(cedula));
+    }
+
+    private boolean tieneMayuscula(String clave) {
+        return clave.matches(".*[A-Z].*");
     }
 }
